@@ -1,4 +1,4 @@
-# WellnessOS (HygieiaOS)
+# HygieiaOS · Offline wellness companion
 
 Free, voice‑first wellness companion PWA with offline hygiene Q&A + encrypted vault.
 
@@ -6,18 +6,17 @@ Free, voice‑first wellness companion PWA with offline hygiene Q&A + encrypted 
 [![CodeQL](https://github.com/dhyeysanghvi15/HygieiaOS/actions/workflows/codeql.yml/badge.svg)](https://github.com/dhyeysanghvi15/HygieiaOS/actions/workflows/codeql.yml)
 [![Deploy Pages](https://github.com/dhyeysanghvi15/HygieiaOS/actions/workflows/pages.yml/badge.svg)](https://github.com/dhyeysanghvi15/HygieiaOS/actions/workflows/pages.yml)
 
-WellnessOS is a static, installable, offline‑capable Progressive Web App I built to help me stay consistent with hygiene + wellness habits without giving up privacy. It has a persistent **Companion Console** (type or speak), **timers + routines**, an **offline Hygiene Knowledge Pack with citations**, and a **cybersecurity‑grade local vault** for anything sensitive.
+This React and TypeScript progressive web app combines a voice interface, routine timers and an offline reference library. I built it to keep personal check-ins on the device and make the core routines usable without connectivity.
 
-Important: this is a student prototype and not a medical device. It’s designed to be safety‑first, not “therapeutic.”
+[Interface previews](#screenshots) · [Threat model](THREAT_MODEL.md) · [Privacy](PRIVACY.md) · [Safety policy](SAFETY_POLICY.md)
 
-## Why I built this (student story)
+## Design choices
 
-- I kept falling off basic routines when school got busy, so I wanted an app that nudges gently without being annoying.
-- I wanted hygiene guidance that still works on a bad Wi‑Fi day (offline knowledge pack + citations).
-- I wanted a voice‑first flow that feels quick on mobile (push‑to‑talk, transcript preview).
-- I didn’t want my journal/check‑ins/chat history going to someone else’s server — so I built a local encrypted vault.
-- I wanted to learn real security engineering patterns (WebCrypto, hash chains, threat model, CI security checks).
-- Everything is free to run and free to use (no paid APIs).
+- The companion lets users review a transcript before acting. Voice availability depends on browser support.
+- A local encrypted vault protects saved entries. The integrity log helps detect changes to stored data.
+- Bundled reference material works offline. Optional web features have separate connectivity and privacy requirements.
+
+This is a personal wellness prototype. It does not provide diagnosis, treatment or emergency services.
 
 ## Quick demo (60 seconds)
 
@@ -123,7 +122,7 @@ If you’re in immediate danger or might hurt yourself, use your local emergency
 
 Policy details: `SAFETY_POLICY.md`
 
-## Tech stack (what I learned / used)
+## Technology stack
 
 - App: Vite + React + TypeScript
 - UI: TailwindCSS, shadcn/ui (Radix), Framer Motion, lucide-react
@@ -133,7 +132,7 @@ Policy details: `SAFETY_POLICY.md`
 - DevOps/security: GitHub Actions CI, CodeQL, Dependabot
 - Optional local model: `@mlc-ai/web-llm` (Smart Mode)
 
-## Repo structure (student-friendly map)
+## Repository structure
 
 Key folders:
 
@@ -153,11 +152,17 @@ Key entry points:
 - `src/features/vault/crypto.ts` — AES‑GCM / PBKDF2 helpers
 - `public/knowledge/index.json` — offline Hygiene Knowledge Pack
 
-## Getting started (copy/paste)
+## Getting started
+
+```bash
+git clone https://github.com/dhyeysanghvi15/HygieiaOS.git
+cd HygieiaOS
+```
+
 
 ### Requirements
 
-- Node.js: 20+ (Node 20 LTS recommended)
+- Node.js 20 or later
 - npm: 9+
 
 ### Install
@@ -301,7 +306,7 @@ Vault (Privacy Cockpit):
 
 License: see `LICENSE`.
 
-Contributing (student-friendly):
+To contribute
 1) Fork the repo
 2) Create a branch
 3) Run checks (`npm run lint`, `npm run typecheck`, `npm test`)
