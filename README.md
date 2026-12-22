@@ -8,7 +8,7 @@ Free, voice‑first wellness companion PWA with offline hygiene Q&A + encrypted 
 
 This React and TypeScript progressive web app combines a voice interface, routine timers and an offline reference library. I built it to keep personal check-ins on the device and make the core routines usable without connectivity.
 
-[Interface previews](#screenshots) · [Threat model](THREAT_MODEL.md) · [Privacy](PRIVACY.md) · [Safety policy](SAFETY_POLICY.md)
+[Open the WellnessOS demo](https://dhyeysanghvi15.github.io/HygieiaOS/) · [Interface previews](#screenshots) · [Threat model](THREAT_MODEL.md) · [Privacy](PRIVACY.md) · [Safety policy](SAFETY_POLICY.md)
 
 ## Design choices
 
